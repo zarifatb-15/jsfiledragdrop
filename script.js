@@ -42,3 +42,31 @@ let boxs= document.querySelectorAll('.box');
 //     box.style.left=`${ev.offsetX}px`;
 //     this.append(box);
 // }
+
+
+let icon =document.querySelector(".fa-cloud-arrow-up");
+let input=document.getElementById('input');
+icon.onclick=function(){
+  input.click();
+}
+input.onchange=function(ev){
+    let files=ev.target.files;
+   
+   for(let i=0;i<files.length;i++){
+    let file=files[i];
+    let fileReader=new FileReader();
+    fileReader.onload=function(ev){
+    let tr=`
+     <tr>
+              <th scope="row"><img src="${ev.target.result}" alt=""></th>
+              <td>Mark</td>
+              <td>Otto</td>
+              <td>@mdo</td>
+            </tr>
+    
+    `
+    document.querySelector('.table').innerHTML+=tr;
+    }
+    fileReader.readAsDataURL(file);
+   }
+}
